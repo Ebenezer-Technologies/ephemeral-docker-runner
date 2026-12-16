@@ -1,0 +1,3 @@
+# GitHub runner release tarball (~227 MB). The Dockerfile COPYs it, but it is
+# downloaded on the host, not versioned. See README "Rebuild the image".
+actions-runner-linux-x64-*.tar.gz

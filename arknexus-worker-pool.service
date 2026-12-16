@@ -1,0 +1,25 @@
+[Unit]
+Description=ArkNexus ephemeral GitHub Actions worker pool (Docker)
+Documentation=file:///home/dev/work/ebenezer/Arnexus/ephemeral-docker-runner/README.md
+After=docker.service network-online.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+User=dev
+Group=dev
+WorkingDirectory=/home/dev/work/ebenezer/Arnexus/ephemeral-docker-runner
+Environment=POOL_SIZE=2
+Environment=WORKER_CPUS=6.0
+Environment=WORKER_MEM=9g
+Environment=WORKER_DOCKER_MODE=dind
+Environment=PATH=/home/dev/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/home/dev/work/ebenezer/Arnexus/ephemeral-docker-runner/run-pool.sh
+Restart=always
+RestartSec=15
+KillMode=mixed
+TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target
